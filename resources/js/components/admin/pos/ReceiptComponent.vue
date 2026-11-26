@@ -204,6 +204,7 @@ import displayModeEnum from "../../../enums/modules/displayModeEnum";
 import posPaymentMethodEnum from "../../../enums/modules/posPaymentMethodEnum";
 import orderTypeEnum from "../../../enums/modules/orderTypeEnum";
 import WhatsappInvoiceComponent from "../components/WhatsappInvoiceComponent";
+import fitReceiptPrintPage from "../../../services/receiptPrintService";
 
 export default {
     name: "ReceiptComponent",
@@ -226,6 +227,9 @@ export default {
             printObj: {
                 id: this.printId,
                 popTitle: this.$t("menu.order_receipt"),
+                // Size the printed page to the receipt so the thermal printer
+                // does not feed blank paper after the footer.
+                openCallback: () => fitReceiptPrintPage(this.printId),
             },
             posPaymentMethodEnumArray: {
                 [posPaymentMethodEnum.CASH]: this.$t("label.cash"),

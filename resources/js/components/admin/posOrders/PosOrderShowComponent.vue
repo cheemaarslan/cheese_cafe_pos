@@ -302,6 +302,7 @@ import statusEnum from "../../../enums/modules/statusEnum";
 import PosOrderMapComponent from "./PosOrderMapComponent";
 import OrderStatusHistoryComponent from "../components/OrderStatusHistoryComponent";
 import WhatsappInvoiceComponent from "../components/WhatsappInvoiceComponent";
+import fitReceiptPrintPage from "../../../services/receiptPrintService";
 
 export default {
     name: "PosOrderShowComponent",
@@ -328,6 +329,9 @@ export default {
             printObj: {
                 id: "print",
                 popTitle: this.$t("menu.order_receipt"),
+                // Size the printed page to the receipt so the thermal printer
+                // does not feed blank paper after the footer.
+                openCallback: () => fitReceiptPrintPage("print"),
             },
             enums: {
                 orderStatusEnum: orderStatusEnum,
