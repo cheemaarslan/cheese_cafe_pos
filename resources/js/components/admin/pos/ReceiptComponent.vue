@@ -227,8 +227,8 @@ export default {
             printObj: {
                 id: this.printId,
                 popTitle: this.$t("menu.order_receipt"),
-                // Size the printed page to the receipt so the thermal printer
-                // does not feed blank paper after the footer.
+                // Zero margins + paper width so the receipt prints from the very
+                // top of the thermal paper (no blank space above the logo).
                 openCallback: () => fitReceiptPrintPage(this.printId),
             },
             posPaymentMethodEnumArray: {
